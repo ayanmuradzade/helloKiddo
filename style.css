@@ -1,0 +1,133 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: poppins;
+}
+@font-face {
+    font-family: poppins ;
+    src: url(./font/Poppins-Regular.ttf);
+}
+@font-face {
+    font-family: popItalic;
+    src: url(./font/Poppins-Italic.ttf);
+}
+
+header{
+    background-color: whitesmoke;
+    .head{
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        a img{
+            width: 20vw;
+        }
+        p{
+            font-family: popItalic;
+            color: #1d402c;
+        }
+    }
+}
+body{
+    .container{
+        max-width: 1000px;
+        margin: auto;
+        .menu{
+            display: flex;
+            justify-content: space-between;
+        }       
+    }
+}
+
+.card{
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:whitesmoke;
+    padding:20px;
+    border-radius:16px;
+    margin: auto;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card button{
+    width: 30vw;
+    margin-top: 15px;
+    border-radius: 15px;
+    padding: 25px 0;
+}
+
+button{
+    width:10vw;
+    border:none;
+    padding: 15px 0 15px;
+    border-radius: 5px;
+    margin-top: 40px;
+    background:#1d402c;
+    color:whitesmoke;
+    font-size:15px;
+    cursor:pointer;
+}
+
+button.home-btn{
+    width: 10vw;
+    background-color: darkgreen;
+    padding: 15px;
+}
+button:hover{
+    opacity:0.9;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    font-size:18px;
+    box-sizing:border-box;
+}
+
+.big-letter{
+    font-size:70px;
+    text-align:center;
+    margin:20px 0;
+}
+
+.result{
+    margin-top:15px;
+    font-size:20px;
+    text-align:center;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(100px,1fr));
+    gap:10px;
+    margin-top:20px;
+}
+
+.home-btn{
+    background:#1565c0;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+.card-btn{
+    padding:15px;
+    font-size:18px;
+    border-radius:12px;
+}
+
+.big-card{
+    font-size:40px;
+    margin:30px 0;
+}
