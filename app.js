@@ -71,7 +71,7 @@ function openLetters(){
     app.innerHTML = `
         <div class="card">
 
-            <h2>Letters 🔤</h2>
+            <h2>Letters</h2>
             <button
                 class="home-btn"
                 onclick="goHome()"
@@ -108,7 +108,7 @@ function showLearnLetter(){
     app.innerHTML = `
         <div class="card">
 
-            <button onclick="openLetters()">🏠 Home</button>
+            <button onclick="openLetters()">⬅ Back</button>
 
             <h2>Learn Letter 📖</h2>
 
@@ -167,9 +167,9 @@ function showTestLetter(){
     app.innerHTML = `
         <div class="card">
 
-            <button onclick="openLetters()">🏠 Home</button>
+            <button onclick="openLetters()">⬅ Back</button>
 
-            <h2>What did you hear? 🧠</h2>
+            <h2>What did you hear?</h2>
 
             <button onclick="speak('${letter}')">
                 🔊 Repeat
@@ -328,9 +328,9 @@ function openSyllableCards(){
     app.innerHTML = `
         <div class="card">
 
-            <button onclick="goHome()">🏠 Home</button>
+            <button class="home-btn" onclick="goHome()">🏠 Home</button>
 
-            <h2>Syllable Cards ✂️</h2>
+            <h2>Syllable Cards</h2>
 
             <p>Tap a card to zoom</p>
 
@@ -535,7 +535,7 @@ function showMissingTask(){
             </button>
 
             <h2>
-                Missing Letter 🧩
+                Missing Letter
             </h2>
 
             <div class="big-letter">
@@ -683,7 +683,7 @@ function showSyllableTask(){
             </button>
 
             <h2>
-                Syllable Builder ✂️
+                Syllable Builder
             </h2>
 
             <p>
@@ -695,7 +695,7 @@ function showSyllableTask(){
                 class="big-letter"
             ></div>
 
-            <div class="grid">
+            <div class="syllables">
 
                 ${shuffled.map(part => `
 
@@ -864,11 +864,11 @@ function showVisualTask(){
                 🔊 Repeat
             </button>
 
-            <div class="grid">
+            <div class="variants">
 
                 ${shuffled.map(letter => `
 
-                    <button
+                    <button class="variant"
                         onclick="selectVisual('${letter}')"
                     >
                         ${letter}
@@ -967,26 +967,41 @@ function openParentDashboard(){
 
     app.innerHTML = `
         <div class="card">
-
-            <h2>Parent Dashboard 📊</h2>
-
-            <p>Correct: ${correct}</p>
-            <p>Wrong: ${wrong}</p>
-            <p>Accuracy: ${accuracy}%</p>
+            <button class="home-btn" onclick="goHome()">🏠 Home</button>
+            <div class="parent">
+                <h2>Parent Dashboard 📊</h2>
+                <p>Total Correct: ${correct}</p>
+                <p>Total Wrong: ${wrong}</p>
+                <p>Accuracy: ${accuracy}%</p>
+            </div>
 
             <hr>
 
-            <h3>Letters</h3>
-            <p>${letters.correct || 0} / ${letters.wrong || 0}</p>
+            <div class="results">
+                <div class="child">
+                    <div class="inner">
+                        <h3>Letters</h3>
+                        <p>Correct: ${letters.correct || 0} / Wrong: ${letters.wrong || 0}</p>
+                    </div>
 
-            <h3>Missing</h3>
-            <p>${missing.correct || 0} / ${missing.wrong || 0}</p>
+                    <div class="inner">
+                        <h3>Missing</h3>
+                        <p>Correct: ${missing.correct || 0} / Wrong: ${missing.wrong || 0}</p>
+                    </div>
+                </div>
 
-            <h3>Syllables</h3>
-            <p>${syllables.correct || 0} / ${syllables.wrong || 0}</p>
+                <div class="child">
+                    <div class="inner">
+                        <h3>Syllables</h3>
+                        <p>Correct: ${syllables.correct || 0} / Wrong: ${syllables.wrong || 0}</p>
+                    </div>
 
-            <h3>Visual</h3>
-            <p>${visual.correct || 0} / ${visual.wrong || 0}</p>
+                    <div class="inner">
+                        <h3>Visual</h3>
+                        <p>Correct: ${visual.correct || 0} / Wrong: ${visual.wrong || 0}</p>
+                    </div>
+                </div>
+            </div>
 
             <button onclick="resetProgress()">
                 Reset
