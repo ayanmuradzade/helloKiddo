@@ -85,7 +85,7 @@ body{
 
 .card button{
     width: 30vw;
-    margin-top: 15px;
+    margin-top: 5px;
     border-radius: 15px;
     padding: 25px 0;
 }
@@ -115,12 +115,11 @@ button{
     border:none;
     padding: 15px 0 15px;
     border-radius: 5px;
-    margin-top: 40px;
+    margin: 10px 0;
     background:#1d402c;
     color:whitesmoke;
     font-size:15px;
     cursor:pointer;
-    margin-bottom: 5vh;
 }
 
 button.home-btn{
