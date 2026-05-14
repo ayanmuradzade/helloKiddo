@@ -645,6 +645,26 @@ const syllableTasks = [
     {
         answer: "PENCIL",
         parts: ["PEN", "CIL"]
+    },
+    {
+        answer: "FATHER",
+        parts: ["FAT", "HER"]
+    },
+    {
+        answer: "FOREDOM",
+        parts: ["FO", "RE", "DOM"]
+    },
+    {
+        answer: "COMPUTER",
+        parts: ["COM", "PU", "TER"]
+    },
+    {
+        answer: "WRITING",
+        parts: ["WRI", "TING"]
+    },
+    {
+        answer: "DIFFERENT",
+        parts: ["DIF", "FE", "RENT"]
     }
 ];
 
@@ -699,7 +719,7 @@ function showSyllableTask(){
 
                 ${shuffled.map(part => `
 
-                    <button
+                    <button class="chosen"
                         onclick="selectPart('${part}')"
                     >
                         ${part}
@@ -728,17 +748,36 @@ function selectPart(part){
 
     selectedParts.push(part);
 
-    const answerBox =
-    document.getElementById(
-        "answerBox"
-    );
-
-    if(!answerBox) return;
-
-    answerBox.innerHTML =
-    selectedParts.join(" ");
+    updateAnswerBox();
 }
 
+function removePart(index){
+
+    selectedParts.splice(index,1);
+
+    updateAnswerBox();
+}
+
+function updateAnswerBox(){
+
+    const answerBox =
+    document.getElementById("answerBox");
+
+    answerBox.innerHTML =
+    selectedParts.map((part,index)=>`
+
+        <button class="chosen"
+            onclick="removePart(${index})"
+        >
+            ${part} 
+        </button>
+
+    `).join("");
+}
+
+window.removePart = removePart;
+
+window.removePart = removePart;
 function checkSyllable(){
 
     const result =
